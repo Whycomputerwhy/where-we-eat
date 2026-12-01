@@ -13,6 +13,13 @@
   --text-size: 20px;
   --title-size: 32px;
   --soft-shadow: 2px 3px 7px rgba(90, 57, 32, 0.18);
+  --visible-height: 100dvh;
+  --visible-top: 0px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --panel-top: 90px;
 }
 
 html,
@@ -673,4 +680,50 @@ body { color: var(--ink); font-size: var(--text-size); }
   #recipe-form { gap: 8px 12px; }
   #recipe-form .photo-upload { padding: 4px; }
   .maplibregl-ctrl-top-right { top: 70px; }
+}
+
+/* Let the map bleed to screen edges; keep interactive cards in the visible safe area. */
+html, body { overflow: hidden; background: #d7f2ff; }
+main, #map {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100lvh;
+}
+.site-topbar {
+  top: calc(var(--visible-top) + var(--safe-top) + 12px);
+  left: calc(var(--safe-left) + 12px);
+  right: calc(var(--safe-right) + 12px);
+}
+.entry-panel {
+  top: calc(var(--visible-top) + var(--safe-top) + var(--panel-top));
+  left: calc(var(--safe-left) + 12px);
+  width: min(440px, calc(100vw - var(--safe-left) - var(--safe-right) - 24px));
+  max-height: calc(var(--visible-height) - var(--safe-top) - var(--safe-bottom) - var(--panel-top) - 16px);
+  overscroll-behavior: contain;
+}
+.recipe-overlay {
+  box-sizing: border-box;
+  top: var(--visible-top);
+  bottom: auto;
+  height: var(--visible-height);
+  padding: calc(var(--safe-top) + 16px) calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 16px) calc(var(--safe-left) + 16px);
+}
+.recipe-view {
+  box-sizing: border-box;
+  min-height: 0;
+  max-height: min(760px, calc(var(--visible-height) - var(--safe-top) - var(--safe-bottom) - 32px));
+  overscroll-behavior: contain;
+}
+@media (max-width: 600px) {
+  :root { --panel-top: 72px; }
+  .site-topbar {
+    top: calc(var(--visible-top) + var(--safe-top) + 6px);
+    left: calc(var(--safe-left) + 6px);
+    right: calc(var(--safe-right) + 6px);
+  }
+  .entry-panel {
+    left: calc(var(--safe-left) + 6px);
+    width: min(440px, calc(100vw - var(--safe-left) - var(--safe-right) - 12px));
+  }
 }
