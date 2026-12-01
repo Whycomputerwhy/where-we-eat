@@ -4,10 +4,13 @@ const MINIMUM_MAP_ZOOM = 1.6;
 const REGION_LABEL_ZOOM = 3;
 const PIN_GROUP_DISTANCE = 36;
 const DEFAULT_PIN_WIDTH = 27;
-const MAX_PIN_OVERLAP = 0.6;
+const MAX_PIN_OVERLAP = 0.2;
 const PIN_SEPARATION = DEFAULT_PIN_WIDTH * (1 - MAX_PIN_OVERLAP);
 const styleResponse = await fetch("https://demotiles.maplibre.org/style.json");
 const style = await styleResponse.json();
+// Use the webpage's loaded font to generate map label glyphs locally.
+await document.fonts.load('400 24px "Jersey 25"').catch(() => []);
+delete style.glyphs;
 const HIDDEN_LAYERS = new Set([
   "crimea-fill",
   "geolines",
@@ -20,7 +23,7 @@ style.layers = style.layers
       return { ...layer, paint: { ...layer.paint, "fill-color": "#c8e6a0" } };
     }
     if (layer.id === "countries-boundary") {
-      return { ...layer, paint: { ...layer.paint, "line-color": "rgb(148, 183, 132)" } };
+      return { ...layer, paint: { ...layer.paint, "line-color": "rgb(148, 183, 132)", "line-width": 1.5 } };
     }
     if (layer.id === "coastline") {
       return { ...layer, paint: { ...layer.paint, "line-color": "rgba(255, 255, 255, 0)" } };
@@ -30,15 +33,18 @@ style.layers = style.layers
         ...layer,
         minzoom: REGION_LABEL_ZOOM,
         layout: {
-  ...layer.layout,
-  "text-field": [
-    "case",
-    ["==", ["get", "NAME"], "China"],
-    "Mainland China",
-    ["get", "NAME"]
-  ],
-  visibility: "none"
-},
+          ...layer.layout,
+          // Quotes are required in the generated CSS font stack because the name contains a number.
+          "text-font": ['"Jersey 25"', "sans-serif"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 3, 16, 6, 20],
+          "text-field": [
+            "case",
+            ["==", ["get", "NAME"], "China"],
+            "Mainland China",
+            ["get", "NAME"]
+          ],
+          visibility: "none"
+        },
       };
     }
     return layer;
@@ -51,7 +57,6 @@ const map = new maplibregl.Map({
   zoom: MINIMUM_MAP_ZOOM,
   minZoom: MINIMUM_MAP_ZOOM,
 });
-map.addControl(new maplibregl.NavigationControl(), "top-right");
 
 let regionLabelsVisible = false;
 function updateRegionLabelVisibility() {
@@ -64,6 +69,14 @@ map.on("load", updateRegionLabelVisibility);
 map.on("zoom", updateRegionLabelVisibility);
 
 const form = document.querySelector("#recipe-form");
+const photoInput = form.querySelector('[name="photos"]');
+const photoUploadLabel = document.querySelector("#photo-upload-label");
+const photoUploadPrompt = photoUploadLabel.textContent;
+photoInput.addEventListener("change", () => {
+  const count = photoInput.files.length;
+  photoUploadLabel.textContent = count ? `${count} photo${count === 1 ? "" : "s"} selected` : photoUploadPrompt;
+});
+form.addEventListener("reset", () => { photoUploadLabel.textContent = photoUploadPrompt; });
 const status = document.querySelector("#form-status");
 const entryPanel = document.querySelector(".entry-panel");
 const mapViewButton = document.querySelector("#map-view-button");
@@ -128,7 +141,7 @@ function openRecipeView(recipe) {
   recipeViewPhotos.replaceChildren();
   if (recipe.photoUrls.length === 0) {
     const note = document.createElement("p");
-    note.textContent = "No photos were added.";
+    note.textContent = "";
     recipeViewPhotos.append(note);
   } else {
     for (const photoUrl of recipe.photoUrls) {
@@ -184,13 +197,22 @@ function spreadOverlappingPins(recipes) {
   }));
 }
 
+function createPinElement(label, interactive = true) {
+  const element = document.createElement(interactive ? "button" : "div");
+  element.className = "recipe-pin";
+  if (interactive) element.type = "button";
+  element.setAttribute("aria-label", label);
+  element.innerHTML = '<svg width="27" height="41" viewBox="0 0 27 41" aria-hidden="true"><path d="M13.5 39 C11 35 1 23 1 14 A12.5 12.5 0 0 1 26 14 C26 23 16 35 13.5 39Z" fill="rgb(255, 189, 173)" stroke="#af685b" stroke-width="2" stroke-linejoin="round"/><circle cx="13.5" cy="14" r="4.5" fill="#fffaee"/></svg>';
+  return element;
+}
+
 async function loadRecipes() {
   const response = await fetch("/api/recipes");
   if (!response.ok) throw new Error("Could not load recipes.");
   const recipes = await readJson(response);
   recipeMarkers.forEach((marker) => marker.remove());
   recipeMarkers = spreadOverlappingPins(recipes).map(({ recipe, offset }) => {
-    const marker = new maplibregl.Marker({ anchor: "bottom", offset })
+    const marker = new maplibregl.Marker({ element: createPinElement(`View ${recipe.recipe_name}`), anchor: "bottom", offset })
       .setLngLat([recipe.longitude, recipe.latitude])
       .addTo(map);
     marker.getElement().setAttribute("aria-label", `View ${recipe.recipe_name}`);
@@ -241,7 +263,7 @@ async function searchLocations(kind, query, countryCode) {
 function showSelectedCity(city) {
   selectedLocation = { lat: city.latitude, lng: city.longitude };
   selectedMarker?.remove();
-  selectedMarker = new maplibregl.Marker({ anchor: "bottom", color: "#d97706" }).setLngLat(selectedLocation).addTo(map);
+  selectedMarker = new maplibregl.Marker({ element: createPinElement("Selected city", false), anchor: "bottom" }).setLngLat(selectedLocation).addTo(map);
   map.flyTo({ center: selectedLocation, zoom: 5 });
 }
 

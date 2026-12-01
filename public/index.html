@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Where We Eat</title>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.15.0/dist/maplibre-gl.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -18,10 +22,10 @@
     <nav class="topbar-actions" aria-label="Main navigation">
       <button id="map-view-button" class="topbar-button is-active" type="button" aria-pressed="true">Map</button>
       <button id="add-recipe-button" class="topbar-button" type="button" aria-pressed="false">Add</button>
-      <button class="profile-preview" type="button" aria-label="JS profile preview">
+      <div class="profile-preview" aria-label="Player profile preview">
         <img src="./food-spirit.png" alt="" />
         <span>Player</span>
-      </button>
+      </div>
     </nav>
   </header>
 
@@ -29,35 +33,36 @@
       <div id="map" aria-label="Interactive world map"></div>
       <aside class="entry-panel" aria-hidden="true">
         <form id="recipe-form">
-          <label>
-            Country or Region
+          <h1>Your recipe</h1>
+          <label class="country-field">
+            <span>Country <span class="required-mark">*</span></span>
             <span class="location-search">
               <input id="country" name="country" autocomplete="off" aria-autocomplete="list" aria-controls="country-options" aria-expanded="false" required />
               <span id="country-options" class="location-options" role="listbox" hidden></span>
             </span>
           </label>
-          <label>
-            City
+          <label class="city-field">
+            <span>City <span class="required-mark">*</span></span>
             <span class="location-search">
               <input id="city" name="city" autocomplete="off" aria-autocomplete="list" aria-controls="city-options" aria-expanded="false" disabled required />
               <span id="city-options" class="location-options" role="listbox" hidden></span>
             </span>
           </label>
           <label>
-            Recipe name
+            <span>Recipe name <span class="required-mark">*</span></span>
             <input name="recipeName" required />
           </label>
           <label>
-            Ingredients
+            <span>Ingredients <span class="required-mark">*</span></span>
             <textarea name="ingredients" required></textarea>
           </label>
           <label>
-            Instructions
+            <span>How do you make it? <span class="required-mark">*</span></span>
             <textarea name="instructions" required></textarea>
           </label>
-          <label>
-            Photos
-            <input name="photos" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif" multiple />
+          <label class="photo-upload">
+            <span id="photo-upload-label">+ Add a photo of this memory (optional)</span>
+            <input name="photos" type="file" aria-label="Add recipe photos" accept=".jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif" multiple />
           </label>
 
           <button type="submit">Add recipe</button>
