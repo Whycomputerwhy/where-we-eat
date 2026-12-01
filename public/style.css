@@ -14,8 +14,6 @@
   --title-size: 32px;
   --soft-shadow: 2px 3px 7px rgba(90, 57, 32, 0.18);
   --visible-height: 100dvh;
-  --full-height: 100lvh;
-  --browser-bottom-space: max(0px, calc(100lvh - 100dvh));
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
@@ -687,12 +685,12 @@ body { color: var(--ink); font-size: var(--text-size); }
   .maplibregl-ctrl-top-right { top: 70px; }
 }
 
-/* The document and map occupy the full screen. Only UI content is inset. */
+/* Stay inside the browser's content viewport; Safari supplies its own outer strips. */
 html, body { overflow: hidden; background: #d7f2ff; }
 body {
   position: relative;
   height: 100vh;
-  height: var(--full-height);
+  height: var(--visible-height);
 }
 main {
   position: absolute;
@@ -720,10 +718,10 @@ main {
   box-sizing: border-box;
   top: 0;
   bottom: auto;
-  height: var(--full-height);
+  height: var(--visible-height);
   background: rgba(0, 0, 0, 0.65);
   isolation: isolate;
-  padding: calc(var(--safe-top) + 16px) calc(var(--safe-right) + 16px) calc(var(--browser-bottom-space) + var(--safe-bottom) + 16px) calc(var(--safe-left) + 16px);
+  padding: calc(var(--safe-top) + 16px) calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 16px) calc(var(--safe-left) + 16px);
 }
 .recipe-view {
   box-sizing: border-box;
@@ -742,4 +740,9 @@ main {
     left: calc(var(--safe-left) + 6px);
     width: min(440px, calc(100vw - var(--safe-left) - var(--safe-right) - 12px));
   }
+}
+
+/* Include phones in landscape and touch tablets as well as narrow screens. */
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .recipe-overlay { background: transparent; }
 }
