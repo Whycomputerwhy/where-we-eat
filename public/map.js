@@ -111,6 +111,7 @@ let selectedCountry;
 let countrySearchTimer;
 let citySearchTimer;
 let lastFocusedElement;
+let recipeCloseTimer;
 
 function showMapView() {
   entryPanel.classList.remove("is-open");
@@ -142,6 +143,7 @@ async function readJson(response) {
 }
 
 function openRecipeView(recipe) {
+  clearTimeout(recipeCloseTimer);
   lastFocusedElement = document.activeElement;
   recipeViewTitle.textContent = recipe.recipe_name;
   recipeViewLocation.textContent = `${recipe.city}, ${recipe.country}`;
@@ -162,15 +164,23 @@ function openRecipeView(recipe) {
       recipeViewPhotos.append(image);
     }
   }
+  recipeOverlay.hidden = false;
+  recipeOverlay.inert = false;
+  // Commit the starting state before animating the newly displayed overlay.
+  void recipeOverlay.offsetWidth;
   recipeOverlay.classList.add("is-open");
   recipeOverlay.setAttribute("aria-hidden", "false");
   closeRecipeView.focus();
 }
 
 function closeRecipeOverlay() {
+  clearTimeout(recipeCloseTimer);
   recipeOverlay.classList.remove("is-open");
+  lastFocusedElement?.focus?.({ preventScroll: true });
+  recipeOverlay.inert = true;
   recipeOverlay.setAttribute("aria-hidden", "true");
-  lastFocusedElement?.focus?.();
+  // Remove the backdrop from rendering after the fade (also clears Safari's composited shadow).
+  recipeCloseTimer = setTimeout(() => { recipeOverlay.hidden = true; }, 200);
 }
 
 function spreadOverlappingPins(recipes) {

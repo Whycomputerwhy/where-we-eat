@@ -203,6 +203,10 @@ main,
   pointer-events: auto;
 }
 
+.recipe-overlay[hidden] {
+  display: none;
+}
+
 .recipe-view {
   position: relative;
   display: grid;
