@@ -1,16 +1,5 @@
 import * as maplibregl from "https://unpkg.com/maplibre-gl@6.15.0/dist/maplibre-gl.mjs";
 
-// Safari's visible area changes as its toolbar and software keyboard move.
-function updateVisibleViewport() {
-  const viewport = window.visualViewport;
-  document.documentElement.style.setProperty("--visible-height", `${viewport?.height ?? window.innerHeight}px`);
-  document.documentElement.style.setProperty("--visible-top", `${viewport?.offsetTop ?? 0}px`);
-}
-updateVisibleViewport();
-window.addEventListener("resize", updateVisibleViewport);
-window.visualViewport?.addEventListener("resize", updateVisibleViewport);
-window.visualViewport?.addEventListener("scroll", updateVisibleViewport);
-
 const MINIMUM_MAP_ZOOM = 1.6;
 const REGION_LABEL_ZOOM = 3;
 const PIN_GROUP_DISTANCE = 36;
@@ -244,7 +233,7 @@ async function loadRecipes() {
 
 closeRecipeView.addEventListener("click", closeRecipeOverlay);
 recipeOverlay.addEventListener("click", (event) => {
-  if (event.target === recipeOverlay) closeRecipeOverlay();
+  if (!event.target.closest(".recipe-view")) closeRecipeOverlay();
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && recipeOverlay.classList.contains("is-open")) closeRecipeOverlay();

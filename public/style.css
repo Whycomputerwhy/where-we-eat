@@ -708,10 +708,22 @@ main, #map {
 }
 .recipe-overlay {
   box-sizing: border-box;
-  top: var(--visible-top);
+  top: 0;
   bottom: auto;
   height: var(--visible-height);
+  background: transparent;
+  isolation: isolate;
   padding: calc(var(--safe-top) + 16px) calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 16px) calc(var(--safe-left) + 16px);
+}
+.recipe-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: -1;
 }
 .recipe-view {
   box-sizing: border-box;
