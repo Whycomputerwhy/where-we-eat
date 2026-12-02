@@ -20,14 +20,26 @@
     <img src="./logo.png" alt="Where We Eat Logo" />
   </div>
 
+  <!-- Navigation -->
   <header class="site-topbar">
     <img class="site-logo" src="./logo.png" alt="Where We Eat" />
 
     <nav class="topbar-actions" aria-label="Main navigation">
-      <button id="map-view-button" class="topbar-button is-active" type="button" aria-pressed="true">Map</button>
-      <button id="add-recipe-button" class="topbar-button" type="button" aria-pressed="false">Add</button>
+      <button
+        id="map-view-button"
+        class="topbar-button is-active"
+        type="button"
+        aria-pressed="true"
+      >Map</button>
 
-      <!-- Player Profile Button -->
+      <button
+        id="add-recipe-button"
+        class="topbar-button"
+        type="button"
+        aria-pressed="false"
+      >Add</button>
+
+      <!-- Player Profile -->
       <button
         id="player-profile"
         class="profile-preview"
@@ -40,7 +52,7 @@
     </nav>
   </header>
 
-  <!-- Player Username Popup -->
+  <!-- Username Popup -->
   <div id="username-overlay" class="username-overlay" hidden>
     <div class="username-box">
       <h2>What's your name?</h2>
@@ -59,6 +71,7 @@
     </div>
   </div>
 
+  <!-- Main Map and Recipe Form -->
   <main>
     <div id="map" aria-label="Interactive world map"></div>
 
@@ -78,7 +91,12 @@
               aria-expanded="false"
               required
             />
-            <span id="country-options" class="location-options" role="listbox" hidden></span>
+            <span
+              id="country-options"
+              class="location-options"
+              role="listbox"
+              hidden
+            ></span>
           </span>
         </label>
 
@@ -95,7 +113,12 @@
               disabled
               required
             />
-            <span id="city-options" class="location-options" role="listbox" hidden></span>
+            <span
+              id="city-options"
+              class="location-options"
+              role="listbox"
+              hidden
+            ></span>
           </span>
         </label>
 
@@ -115,7 +138,9 @@
         </label>
 
         <label class="photo-upload">
-          <span id="photo-upload-label">+ Add a photo of this memory (optional)</span>
+          <span id="photo-upload-label">
+            + Add a photo of this memory (optional)
+          </span>
           <input
             name="photos"
             type="file"
@@ -131,15 +156,37 @@
     </aside>
   </main>
 
-  <!-- Recipe View -->
-  <div id="recipe-overlay" class="recipe-overlay" aria-hidden="true" hidden inert>
-    <section class="recipe-view" role="dialog" aria-modal="true" aria-labelledby="recipe-view-title">
-      <button id="close-recipe-view" class="close-recipe-view" type="button" aria-label="Close recipe">×</button>
+  <!-- Recipe Details Popup -->
+  <div
+    id="recipe-overlay"
+    class="recipe-overlay"
+    aria-hidden="true"
+    hidden
+    inert
+  >
+    <section
+      class="recipe-view"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="recipe-view-title"
+    >
+      <button
+        id="close-recipe-view"
+        class="close-recipe-view"
+        type="button"
+        aria-label="Close recipe"
+      >×</button>
 
       <div class="recipe-view-left">
         <p id="recipe-view-location" class="recipe-view-location"></p>
         <h2 id="recipe-view-title"></h2>
-        <p id="recipe-view-submitter" class="recipe-view-submitter" hidden></p>
+
+        <p
+          id="recipe-view-submitter"
+          class="recipe-view-submitter"
+          hidden
+        ></p>
+
         <div id="recipe-view-photos" class="recipe-view-photos"></div>
 
         <h3>Ingredients</h3>
