@@ -23,11 +23,34 @@
       <button id="map-view-button" class="topbar-button is-active" type="button" aria-pressed="true">Map</button>
       <button id="add-recipe-button" class="topbar-button" type="button" aria-pressed="false">Add</button>
       <div class="profile-preview" aria-label="Player profile preview">
-        <img src="./food-spirit.png" alt="" />
-        <span>Player</span>
-      </div>
+        <button
+  id="player-profile"
+  class="profile-preview"
+  type="button"
+  aria-label="Edit player username"
+>
+  <img src="./food-spirit.png" alt="" />
+  <span id="player-name">Player</span>
+</button>
     </nav>
   </header>
+    <!-- Player Username Popup -->
+<div id="username-overlay" class="username-overlay" hidden>
+  <div class="username-box">
+    <h2>What's your name?</h2>
+    <p>What should the Food Spirits call you?</p>
+
+    <input
+      id="username-input"
+      type="text"
+      maxlength="24"
+      placeholder="Enter your username"
+    />
+
+    <button id="save-username" type="button">Save</button>
+    <button id="cancel-username" type="button">Cancel</button>
+  </div>
+</div>
 
   <main>
       <div id="map" aria-label="Interactive world map"></div>
@@ -113,3 +136,50 @@
     <script type="module" src="./splash.js"></script>
   </body>
 </html>
+
+/* Player Username */
+
+.profile-preview {
+  cursor: pointer;
+  font: inherit;
+}
+
+.username-overlay[hidden] {
+  display: none;
+}
+
+.username-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.username-box {
+  background: #fff8e8;
+  padding: 30px;
+  border-radius: 18px;
+  border: 2px solid #b87952;
+  text-align: center;
+  width: min(90vw, 360px);
+}
+
+.username-box input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 16px 0;
+  border-radius: 8px;
+  border: 1px solid #b87952;
+}
+
+.username-box button {
+  padding: 10px 20px;
+  margin: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+}
