@@ -1,17 +1,20 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Where We Eat</title>
-    <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.15.0/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where We Eat</title>
+
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+25&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.15.0/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
   <!-- Logo Splash Screen -->
   <div id="splash-screen">
     <img src="./logo.png" alt="Where We Eat Logo" />
@@ -19,168 +22,161 @@
 
   <header class="site-topbar">
     <img class="site-logo" src="./logo.png" alt="Where We Eat" />
+
     <nav class="topbar-actions" aria-label="Main navigation">
       <button id="map-view-button" class="topbar-button is-active" type="button" aria-pressed="true">Map</button>
       <button id="add-recipe-button" class="topbar-button" type="button" aria-pressed="false">Add</button>
-      <div class="profile-preview" aria-label="Player profile preview">
-        <button
-  id="player-profile"
-  class="profile-preview"
-  type="button"
-  aria-label="Edit player username"
->
-  <img src="./food-spirit.png" alt="" />
-  <span id="player-name">Player</span>
-</button>
+
+      <!-- Player Profile Button -->
+      <button
+        id="player-profile"
+        class="profile-preview"
+        type="button"
+        aria-label="Edit player username"
+      >
+        <img src="./food-spirit.png" alt="" />
+        <span id="player-name">Player</span>
+      </button>
     </nav>
   </header>
-    <!-- Player Username Popup -->
-<div id="username-overlay" class="username-overlay" hidden>
-  <div class="username-box">
-    <h2>What's your name?</h2>
-    <p>What should the Food Spirits call you?</p>
 
-    <input
-      id="username-input"
-      type="text"
-      maxlength="24"
-      placeholder="Enter your username"
-    />
+  <!-- Player Username Popup -->
+  <div id="username-overlay" class="username-overlay" hidden>
+    <div class="username-box">
+      <h2>What's your name?</h2>
+      <p>What should the Food Spirits call you?</p>
 
-    <button id="save-username" type="button">Save</button>
-    <button id="cancel-username" type="button">Cancel</button>
+      <input
+        id="username-input"
+        type="text"
+        maxlength="24"
+        placeholder="Enter your username"
+        aria-label="Player username"
+      />
+
+      <button id="save-username" type="button">Save</button>
+      <button id="cancel-username" type="button">Cancel</button>
+    </div>
   </div>
-</div>
 
   <main>
-      <div id="map" aria-label="Interactive world map"></div>
-      <aside class="entry-panel" aria-hidden="true">
-        <form id="recipe-form">
-          <h1>Your recipe</h1>
-          <label class="country-field">
-            <span>Country or region<span class="required-mark">*</span></span>
-            <span class="location-search">
-              <input id="country" name="country" autocomplete="off" aria-autocomplete="list" aria-controls="country-options" aria-expanded="false" required />
-              <span id="country-options" class="location-options" role="listbox" hidden></span>
-            </span>
-          </label>
-          <label class="city-field">
-            <span>City <span class="required-mark">*</span></span>
-            <span class="location-search">
-              <input id="city" name="city" autocomplete="off" aria-autocomplete="list" aria-controls="city-options" aria-expanded="false" disabled required />
-              <span id="city-options" class="location-options" role="listbox" hidden></span>
-            </span>
-          </label>
-          <label>
-            <span>Recipe name <span class="required-mark">*</span></span>
-            <input name="recipeName" required />
-          </label>
-          <label>
-            <span>Ingredients <span class="required-mark">*</span></span>
-            <textarea name="ingredients" required></textarea>
-          </label>
-          <label>
-            <span>How do you make it? <span class="required-mark">*</span></span>
-            <textarea name="instructions" required></textarea>
-          </label>
-          <label class="photo-upload">
-            <span id="photo-upload-label">+ Add a photo of this memory (optional)</span>
-            <input name="photos" type="file" aria-label="Add recipe photos" accept=".jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif" multiple />
-          </label>
+    <div id="map" aria-label="Interactive world map"></div>
 
-          <button type="submit">Add recipe</button>
-          <p id="form-status" aria-live="polite"></p>
-        </form>
-      </aside>
-    </main>
-    <div id="recipe-overlay" class="recipe-overlay" aria-hidden="true" hidden inert>
-      <section class="recipe-view" role="dialog" aria-modal="true" aria-labelledby="recipe-view-title">
-        <button id="close-recipe-view" class="close-recipe-view" type="button" aria-label="Close recipe">×</button>
-        <div class="recipe-view-left">
-          <p id="recipe-view-location" class="recipe-view-location"></p>
-          <h2 id="recipe-view-title"></h2>
-          <p id="recipe-view-submitter" class="recipe-view-submitter" hidden></p>
-          <div id="recipe-view-photos" class="recipe-view-photos"></div>
-          <h3>Ingredients</h3>
-          <p id="recipe-view-ingredients" class="recipe-view-text"></p>
-        </div>
-        <div class="recipe-view-right">
-          <h3>Instructions</h3>
-          <p id="recipe-view-instructions" class="recipe-view-text"></p>
-        </div>
-      </section>
-    </div>
-    <!-- NPC Introduction -->
-<div id="intro-overlay" class="intro-overlay" hidden>
-  <div class="dialogue-box">
+    <aside class="entry-panel" aria-hidden="true">
+      <form id="recipe-form">
+        <h1>Your recipe</h1>
 
-    <img
-  id="npc-image"
-  src="./food-spirit.png"
-  alt="Food Spirit"
-/>
+        <label class="country-field">
+          <span>Country or region<span class="required-mark">*</span></span>
+          <span class="location-search">
+            <input
+              id="country"
+              name="country"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="country-options"
+              aria-expanded="false"
+              required
+            />
+            <span id="country-options" class="location-options" role="listbox" hidden></span>
+          </span>
+        </label>
 
-    <div class="dialogue-content">
-      <h3 id="npc-name">Food Spirit</h3>
-      <p id="npc-text"></p>
+        <label class="city-field">
+          <span>City <span class="required-mark">*</span></span>
+          <span class="location-search">
+            <input
+              id="city"
+              name="city"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="city-options"
+              aria-expanded="false"
+              disabled
+              required
+            />
+            <span id="city-options" class="location-options" role="listbox" hidden></span>
+          </span>
+        </label>
 
-      <button id="next-dialogue" type="button">
-        Next →
-      </button>
-    </div>
+        <label>
+          <span>Recipe name <span class="required-mark">*</span></span>
+          <input name="recipeName" required />
+        </label>
 
+        <label>
+          <span>Ingredients <span class="required-mark">*</span></span>
+          <textarea name="ingredients" required></textarea>
+        </label>
+
+        <label>
+          <span>How do you make it? <span class="required-mark">*</span></span>
+          <textarea name="instructions" required></textarea>
+        </label>
+
+        <label class="photo-upload">
+          <span id="photo-upload-label">+ Add a photo of this memory (optional)</span>
+          <input
+            name="photos"
+            type="file"
+            aria-label="Add recipe photos"
+            accept=".jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif"
+            multiple
+          />
+        </label>
+
+        <button type="submit">Add recipe</button>
+        <p id="form-status" aria-live="polite"></p>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Recipe View -->
+  <div id="recipe-overlay" class="recipe-overlay" aria-hidden="true" hidden inert>
+    <section class="recipe-view" role="dialog" aria-modal="true" aria-labelledby="recipe-view-title">
+      <button id="close-recipe-view" class="close-recipe-view" type="button" aria-label="Close recipe">×</button>
+
+      <div class="recipe-view-left">
+        <p id="recipe-view-location" class="recipe-view-location"></p>
+        <h2 id="recipe-view-title"></h2>
+        <p id="recipe-view-submitter" class="recipe-view-submitter" hidden></p>
+        <div id="recipe-view-photos" class="recipe-view-photos"></div>
+
+        <h3>Ingredients</h3>
+        <p id="recipe-view-ingredients" class="recipe-view-text"></p>
+      </div>
+
+      <div class="recipe-view-right">
+        <h3>Instructions</h3>
+        <p id="recipe-view-instructions" class="recipe-view-text"></p>
+      </div>
+    </section>
   </div>
-</div>
-    <script type="module" src="./map.js"></script>
-<script type="module" src="./dialogue.js"></script>
-    <script type="module" src="./splash.js"></script>
-  </body>
+
+  <!-- NPC Introduction -->
+  <div id="intro-overlay" class="intro-overlay" hidden>
+    <div class="dialogue-box">
+      <img
+        id="npc-image"
+        src="./food-spirit.png"
+        alt="Food Spirit"
+      />
+
+      <div class="dialogue-content">
+        <h3 id="npc-name">Food Spirit</h3>
+        <p id="npc-text"></p>
+
+        <button id="next-dialogue" type="button">
+          Next →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script type="module" src="./map.js"></script>
+  <script type="module" src="./dialogue.js"></script>
+  <script type="module" src="./splash.js"></script>
+  <script type="module" src="./player.js"></script>
+</body>
 </html>
-
-/* Player Username */
-
-.profile-preview {
-  cursor: pointer;
-  font: inherit;
-}
-
-.username-overlay[hidden] {
-  display: none;
-}
-
-.username-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10000;
-}
-
-.username-box {
-  background: #fff8e8;
-  padding: 30px;
-  border-radius: 18px;
-  border: 2px solid #b87952;
-  text-align: center;
-  width: min(90vw, 360px);
-}
-
-.username-box input {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 16px 0;
-  border-radius: 8px;
-  border: 1px solid #b87952;
-}
-
-.username-box button {
-  padding: 10px 20px;
-  margin: 4px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-<script type="module" src="./player.js"></script>
