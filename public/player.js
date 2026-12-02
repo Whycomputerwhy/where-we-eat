@@ -1,3 +1,4 @@
+
 const profileButton = document.getElementById("player-profile");
 const playerName = document.getElementById("player-name");
 const overlay = document.getElementById("username-overlay");
@@ -8,7 +9,8 @@ const cancelButton = document.getElementById("cancel-username");
 const STORAGE_KEY = "whereWeEatUsername";
 
 function updatePlayerName() {
-  playerName.textContent = localStorage.getItem(STORAGE_KEY) || "Player";
+  playerName.textContent =
+    localStorage.getItem(STORAGE_KEY) || "Player";
 }
 
 function closeUsernamePopup() {
