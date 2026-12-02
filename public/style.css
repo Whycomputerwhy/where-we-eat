@@ -746,3 +746,64 @@ main {
 @media (max-width: 600px), (hover: none) and (pointer: coarse) {
   .recipe-overlay { background: transparent; }
 }
+
+
+/* Player Username */
+
+button.profile-preview {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+#player-name {
+  display: inline-block;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.username-overlay[hidden] {
+  display: none;
+}
+
+.username-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.username-box {
+  background: #fff8e8;
+  padding: 30px;
+  border-radius: 18px;
+  border: 2px solid #b87952;
+  text-align: center;
+  width: min(90vw, 360px);
+  box-sizing: border-box;
+}
+
+.username-box input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 16px 0;
+  border-radius: 8px;
+  border: 1px solid #b87952;
+}
+
+.username-box button {
+  padding: 10px 20px;
+  margin: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+}
